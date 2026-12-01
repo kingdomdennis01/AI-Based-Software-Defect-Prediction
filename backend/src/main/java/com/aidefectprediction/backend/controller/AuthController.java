@@ -48,6 +48,22 @@ public class AuthController {
         return csrfToken;
     }
 
+    @GetMapping("/me")
+    public ResponseEntity<Map<String, String>> me(Authentication authentication) {
+        if (authentication == null
+                || !authentication.isAuthenticated()
+                || "anonymousUser".equals(authentication.getName())) {
+            return ResponseEntity
+                    .status(HttpStatus.UNAUTHORIZED)
+                    .body(Map.of("message", "Not authenticated"));
+        }
+
+        return ResponseEntity.ok(Map.of(
+                "email", authentication.getName(),
+                "message", "Authenticated"
+        ));
+    }
+
     // USER REGISTRATION
     @PostMapping("/register")
     public ResponseEntity<Map<String, String>> register(

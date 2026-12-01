@@ -1,11 +1,11 @@
 {
-    "name": "near_east",
-    "short_name": "near_east",
+    "name": "DefectPredict",
+    "short_name": "DefectPredict",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "project",
+    "description": "AI-Based Software Defect Prediction",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
